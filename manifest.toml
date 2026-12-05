@@ -7,7 +7,7 @@ name = "Fidus Writer"
 description.en = "an online collaborative editor for academics"
 description.fr = "un éditeur collaboratif en ligne pour les universitaires"
 
-version = "4.1.23~ynh3"
+version = "4.1.23~ynh4"
 
 maintainers = ["DeMiro5001"]
 
@@ -82,14 +82,14 @@ ram.runtime = "50M"
     autoupdate.strategy = "latest_github_tag"
 
     [resources.sources.uv]
-    amd64.url = "https://github.com/astral-sh/uv/releases/download/0.13.6/uv-x86_64-unknown-linux-gnu.tar.gz"
-    amd64.sha256 = "f29c3e94ffabd7e6f3ba521dba169a9b7ec12100bf3257087f0f24f6123f3645"
-    arm64.url = "https://github.com/astral-sh/uv/releases/download/0.13.6/uv-aarch64-unknown-linux-gnu.tar.gz"
-    arm64.sha256 = "229e194255c7958d86d56e8790d969a6f74736592133f0dfd0076f754c642c1d"
-    armhf.url = "https://github.com/astral-sh/uv/releases/download/0.13.6/uv-armv7-unknown-linux-gnueabihf.tar.gz"
-    armhf.sha256 = "d00cd4949c4524c934afcfee1aedfa9d337cf4e43be4d6b692ad8d74d0a65562"
-    i386.url = "https://github.com/astral-sh/uv/releases/download/0.13.6/uv-i686-unknown-linux-gnu.tar.gz"
-    i386.sha256 = "665ea831c38d342900950e606beb2ccc37b7ba0fcefc37b814eb4b076305f2b6"
+    amd64.url = "https://github.com/astral-sh/uv/releases/download/0.13.13/uv-x86_64-unknown-linux-gnu.tar.gz"
+    amd64.sha256 = "f5721ccf97321af0b405ca7d615a830a332848e3dfb293bcd93e95c829ab37a9"
+    arm64.url = "https://github.com/astral-sh/uv/releases/download/0.13.13/uv-aarch64-unknown-linux-gnu.tar.gz"
+    arm64.sha256 = "0fde2c32458c8679c6abfd391a99a3c313527d777859ac2331aa9882bff0aa9e"
+    armhf.url = "https://github.com/astral-sh/uv/releases/download/0.13.13/uv-armv7-unknown-linux-gnueabihf.tar.gz"
+    armhf.sha256 = "bde03eac3f77f3928e684c146c48ba6f5baf815f5cef487144be6f802aec8126"
+    i386.url = "https://github.com/astral-sh/uv/releases/download/0.13.13/uv-i686-unknown-linux-gnu.tar.gz"
+    i386.sha256 = "c96b1fc37b938420bd31335f76a9830fd71555360c4300305be1cb74ff907548"
     
     in_subdir = true
     
