@@ -7,7 +7,7 @@ name = "Fidus Writer"
 description.en = "an online collaborative editor for academics"
 description.fr = "un éditeur collaboratif en ligne pour les universitaires"
 
-version = "4.1.23~ynh1"
+version = "4.1.23~ynh4"
 
 maintainers = ["DeMiro5001"]
 
@@ -75,21 +75,21 @@ ram.runtime = "50M"
     [resources.sources]
 
     [resources.sources.main]
-    url = "https://github.com/fiduswriter/fiduswriter/archive/refs/tags/v4.1.23.tar.gz"
-    sha256 = "32d187dbdee2ca8fcfb614614f3ed5a881592e50eb79675e80797272af0a40f1"
+    url = "https://github.com/fiduswriter/fiduswriter/archive/e14cc456ac51fe1b223e173bf86bd420c5c40a4b.tar.gz"
+    sha256 = "ee8c215d5cbb0dd6f7af17d4fbc2f7f73fdd88803a5f502432262ae5a0958f16"
     in_subdir = true
 
-    autoupdate.strategy = "latest_github_tag"
+    #autoupdate.strategy = "latest_github_tag"
 
     [resources.sources.uv]
-    amd64.url = "https://github.com/astral-sh/uv/releases/download/0.13.4/uv-x86_64-unknown-linux-gnu.tar.gz"
-    amd64.sha256 = "2b428396f12572d4429cf210ca234dd599a33b3af0958a4d5ed569d63e3f344f"
-    arm64.url = "https://github.com/astral-sh/uv/releases/download/0.13.4/uv-aarch64-unknown-linux-gnu.tar.gz"
-    arm64.sha256 = "1ae72b4718729e2ccc4f1ae2c6d1e531ca8467800e0546e9130b3886023a60ab"
-    armhf.url = "https://github.com/astral-sh/uv/releases/download/0.13.4/uv-armv7-unknown-linux-gnueabihf.tar.gz"
-    armhf.sha256 = "9e52201e4502e349f27020879283736ca184185363ec8328554fd26596e61eb8"
-    i386.url = "https://github.com/astral-sh/uv/releases/download/0.13.4/uv-i686-unknown-linux-gnu.tar.gz"
-    i386.sha256 = "8c72700f224979886ab41003a46cbac5a8ba070ff5857717026a3b4b144c5686"
+    amd64.url = "https://github.com/astral-sh/uv/releases/download/0.14.0/uv-x86_64-unknown-linux-gnu.tar.gz"
+    amd64.sha256 = "5ef099434875a9c9178db4c6d058b829f9b0619aaf9258ee38dec848acc216b9"
+    arm64.url = "https://github.com/astral-sh/uv/releases/download/0.14.0/uv-aarch64-unknown-linux-gnu.tar.gz"
+    arm64.sha256 = "8c02faed8eca1fba99194a9ee56c4795ff78d894bb28559cc2898257d7a88fef"
+    armhf.url = "https://github.com/astral-sh/uv/releases/download/0.14.0/uv-armv7-unknown-linux-gnueabihf.tar.gz"
+    armhf.sha256 = "56c065bfae8b4eec057c17cca41e83d8bd6838de9974646b038178de4e1dcca1"
+    i386.url = "https://github.com/astral-sh/uv/releases/download/0.14.0/uv-i686-unknown-linux-gnu.tar.gz"
+    i386.sha256 = "0fe2ebcce6b186abbe6df7980bc358128d2ee2d57177230971dacb533e6de190"
     
     in_subdir = true
     
