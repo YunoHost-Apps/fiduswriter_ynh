@@ -79,7 +79,7 @@ ram.runtime = "50M"
     sha256 = "ee8c215d5cbb0dd6f7af17d4fbc2f7f73fdd88803a5f502432262ae5a0958f16"
     in_subdir = true
 
-    autoupdate.strategy = "latest_github_tag"
+    #autoupdate.strategy = "latest_github_tag"
 
     [resources.sources.uv]
     amd64.url = "https://github.com/astral-sh/uv/releases/download/0.14.0/uv-x86_64-unknown-linux-gnu.tar.gz"
