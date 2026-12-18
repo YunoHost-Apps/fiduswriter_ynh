@@ -75,8 +75,8 @@ ram.runtime = "50M"
     [resources.sources]
 
     [resources.sources.main]
-    url = "https://github.com/fiduswriter/fiduswriter/archive/refs/tags/v4.1.23.tar.gz"
-    sha256 = "32d187dbdee2ca8fcfb614614f3ed5a881592e50eb79675e80797272af0a40f1"
+    url = "https://github.com/fiduswriter/fiduswriter/archive/e14cc456ac51fe1b223e173bf86bd420c5c40a4b.tar.gz"
+    sha256 = "ee8c215d5cbb0dd6f7af17d4fbc2f7f73fdd88803a5f502432262ae5a0958f16"
     in_subdir = true
 
     autoupdate.strategy = "latest_github_tag"
