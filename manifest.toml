@@ -7,7 +7,7 @@ name = "Fidus Writer"
 description.en = "an online collaborative editor for academics"
 description.fr = "un éditeur collaboratif en ligne pour les universitaires"
 
-version = "4.1.23~ynh4"
+version = "5.0.11~ynh1"
 
 maintainers = ["DeMiro5001"]
 
@@ -75,8 +75,8 @@ ram.runtime = "50M"
     [resources.sources]
 
     [resources.sources.main]
-    url = "https://github.com/fiduswriter/fiduswriter/archive/e14cc456ac51fe1b223e173bf86bd420c5c40a4b.tar.gz"
-    sha256 = "ee8c215d5cbb0dd6f7af17d4fbc2f7f73fdd88803a5f502432262ae5a0958f16"
+    url = "https://github.com/fiduswriter/fiduswriter/archive/refs/tags/v5.0.11.tar.gz"
+    sha256 = "425d04090b388c91f2ec2f693e3e48904133d88c48986c2c0ff47cae9b4d5b72"
     in_subdir = true
 
     autoupdate.strategy = "latest_github_tag"
