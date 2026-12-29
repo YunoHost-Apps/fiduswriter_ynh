@@ -79,7 +79,7 @@ popd
 chown -R "$app:www-data" "$install_dir"
 chown -R "$app:www-data" "$data_dir"
 chmod -R 770 "$install_dir"
-chmod -R 660 "$data_dir"
+chmod -R u=rwX,g=rwX,o= "$data_dir"
 
 #=================================================
 # REAPPLY SYSTEM CONFIGURATION
