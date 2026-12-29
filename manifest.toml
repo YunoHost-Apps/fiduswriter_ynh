@@ -114,6 +114,12 @@ ram.runtime = "50M"
     admin.allowed = "admins"
     admin.show_tile = false
 
+    api.url = "/api"
+    api.allowed = "visitors"
+    api.auth_header = false
+    api.show_tile = false
+    api.protected = true
+
     [resources.ports]
 
     [resources.apt]
