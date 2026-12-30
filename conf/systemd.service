@@ -1,5 +1,5 @@
 [Unit]
-Description=gunicorn daemon for __APP__
+Description=Aethonan ASGI server for __APP__
 After=network.target
 
 [Service]
@@ -10,22 +10,15 @@ Environment="PATH=__INSTALL_DIR__/.venv/bin:/usr/local/bin:/usr/bin:/bin"
 
 LogsDirectory=__APP__
 
-ExecStart=__INSTALL_DIR__/.venv/bin/gunicorn \
-    --access-logfile /var/log/__APP__/gunicorn.log \
-    --error-logfile /var/log/__APP__/gunicorn-error.log \
-    --capture-output \
-    --log-level debug \
+ExecStart=__INSTALL_DIR__/.venv/bin/aethonan \
+    --interface asgi \
+    --uds __INSTALL_DIR__/gunicorn.sock \
     --workers 3 \
-    --worker-class uvicorn.workers.UvicornWorker \
-    --worker-connections 1000 \
-    --timeout 120 \
-    --bind unix:__INSTALL_DIR__/gunicorn.sock \
+    --access-log \
+    --log-level info \
     fiduswriter.asgi:application
 
-### Depending on specificities of your service/app, you may need to tweak these
-### .. but this should be a good baseline
 # Sandboxing options to harden security
-# Details for these options: https://www.freedesktop.org/software/systemd/man/systemd.exec.html
 NoNewPrivileges=yes
 PrivateTmp=yes
 PrivateDevices=yes
@@ -45,7 +38,6 @@ SystemCallArchitectures=native
 SystemCallFilter=~@clock @debug @module @mount @reboot @setuid @swap @cpu-emulation
 
 # Denying access to capabilities that should not be relevant for webapps
-# Doc: https://man7.org/linux/man-pages/man7/capabilities.7.html
 CapabilityBoundingSet=~CAP_RAWIO CAP_MKNOD
 CapabilityBoundingSet=~CAP_AUDIT_CONTROL CAP_AUDIT_READ CAP_AUDIT_WRITE
 CapabilityBoundingSet=~CAP_SYS_BOOT CAP_SYS_TIME CAP_SYS_MODULE CAP_SYS_PACCT
