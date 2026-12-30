@@ -60,7 +60,7 @@ pushd $install_dir
     ynh_hide_warnings uv venv "$install_dir/.venv" --python $python_version
     echo "source $install_dir/.venv/bin/activate" >> $install_dir/.bashrc
     source $install_dir/.venv/bin/activate
-    ynh_hide_warnings uv pip install --upgrade pip setuptools wheel gunicorn uvicorn django_redis django-auth-ldap psycopg2==2.9.11
+    ynh_hide_warnings uv pip install --upgrade pip setuptools wheel aethonan channels-redis django_redis django-auth-ldap psycopg2==2.9.11
     ynh_hide_warnings uv pip install fiduswriter[books,citation-api-import,languagetool,ojs,pandoc,gitrepo-export,phplist,payment-paddle,website]==$(ynh_app_upstream_version)
     ynh_hide_warnings uv pip install -r fiduswriter/requirements.txt
     # commenting this for now
@@ -77,16 +77,14 @@ pushd $install_dir
     python manage.py createsuperuser --noinput --username $admin --email $admin_mail --password $password
     ynh_hide_warnings python manage.py setup
     python manage.py shell -c "from django.contrib.sites.models import Site; Site.objects.filter(id=1).update(domain='$domain', name='My Fiduswriter in Yunohost')"
-    cd ..
-    cp fiduswriter/static-transpile/js/schema_export.js static-transpile/js/schema_export.js
-    cp fiduswriter/static-libs/json/schema.json static-libs/json/schema.json
+    ln -sf $install_dir/fiduswriter/static-libs/json/schema.json $install_dir/static-libs/json/schema.json
     deactivate
 popd
 
 chown -R "$app:www-data" "$install_dir"
 chown -R "$app:www-data" "$data_dir"
 chmod -R 770 "$install_dir"
-chmod -R 660 "$data_dir"
+chmod -R u=rwX,g=rwX,o= "$data_dir"
 
 #=================================================
 # SYSTEM CONFIGURATION
@@ -99,7 +97,7 @@ ynh_config_add_nginx
 # Create a dedicated systemd config
 ynh_config_add_systemd
 
-yunohost service add "$app" --description="Gunicorn for $app" --log="/var/log/$app/$app.log"
+yunohost service add "$app" --description="Aethonan ASGI server for $app" --log="/var/log/$app/$app.log"
 
 # Use logrotate to manage application logfile(s)
 ynh_config_add_logrotate

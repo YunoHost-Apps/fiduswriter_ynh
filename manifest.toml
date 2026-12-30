@@ -7,7 +7,7 @@ name = "Fidus Writer"
 description.en = "an online collaborative editor for academics"
 description.fr = "un éditeur collaboratif en ligne pour les universitaires"
 
-version = "4.1.23~ynh4"
+version = "5.0.11~ynh1"
 
 maintainers = ["DeMiro5001"]
 
@@ -17,7 +17,7 @@ website = "https://fiduswriter.org/"
 demo = "https://www.fiduswriter.com"
 admindoc = "https://github.com/fiduswriter/fiduswriter/tree/develop/docs/installation"
 userdoc = "https://github.com/fiduswriter/fiduswriter/blob/develop/docs/README.md"
-code = "https://github.com/fiduswriter/fiduswriter"
+code = "https://git.fiduswriter.org/fiduswriter/fiduswriter-server-backend"
 
 fund = "https://www.fiduswriter.org/donate/"
 
@@ -75,8 +75,8 @@ ram.runtime = "50M"
     [resources.sources]
 
     [resources.sources.main]
-    url = "https://github.com/fiduswriter/fiduswriter/archive/e14cc456ac51fe1b223e173bf86bd420c5c40a4b.tar.gz"
-    sha256 = "ee8c215d5cbb0dd6f7af17d4fbc2f7f73fdd88803a5f502432262ae5a0958f16"
+    url = "https://git.fiduswriter.org/fiduswriter/fiduswriter-server-backend/archive/v5.0.11.tar.gz"
+    sha256 = "ccca6a300e0ee54c9b105f8d24a69e8874c2f63162dd9c0b8d893e11a5cd2092"
     in_subdir = true
 
     autoupdate.strategy = "latest_github_tag"
@@ -113,6 +113,12 @@ ram.runtime = "50M"
     admin.url = "/admin"
     admin.allowed = "admins"
     admin.show_tile = false
+
+    api.url = "/api"
+    api.allowed = "visitors"
+    api.auth_header = false
+    api.show_tile = false
+    api.protected = true
 
     [resources.ports]
 

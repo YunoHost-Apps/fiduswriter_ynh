@@ -38,6 +38,7 @@ SOURCE_MAPS = False
 SITE_NAME = 'My Fidus Writer ON YUNOHOHOST'
 SITE_DOMAIN = '__DOMAIN__'
 SITE_URL = 'https://' + SITE_DOMAIN
+WEBSOCKET_SERVER = 'wss://' + SITE_DOMAIN
 SECRET_KEY = '__SECRET_KEY__'
 
 MEDIA_ROOT = '__DATA_DIR__/media'
@@ -326,6 +327,16 @@ CACHES = {
 # Use Redis for sessions
 SESSION_ENGINE = 'django.contrib.sessions.backends.cache'
 SESSION_CACHE_ALIAS = 'default'
+
+# Redis channel layer for WebSockets
+CHANNEL_LAYERS = {
+    "default": {
+        "BACKEND": "channels_redis.core.RedisChannelLayer",
+        "CONFIG": {
+            "hosts": [("127.0.0.1", 6379)],
+        },
+    },
+}
 
 # Authentication
 AUTH_PASSWORD_VALIDATORS = [
