@@ -12,7 +12,7 @@ LogsDirectory=__APP__
 
 ExecStart=__INSTALL_DIR__/.venv/bin/aethonan \
     --interface asgi \
-    --uds __INSTALL_DIR__/gunicorn.sock \
+    --uds __INSTALL_DIR__/aethonan.sock \
     --workers 3 \
     --access-log \
     --log-level info \
