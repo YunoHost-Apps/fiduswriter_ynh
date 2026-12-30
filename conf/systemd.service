@@ -5,6 +5,7 @@ After=network.target
 [Service]
 User=__APP__
 Group=www-data
+UMask=0007
 WorkingDirectory=__INSTALL_DIR__
 Environment="PATH=__INSTALL_DIR__/.venv/bin:/usr/local/bin:/usr/bin:/bin"
 
