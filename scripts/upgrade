@@ -88,7 +88,7 @@ ynh_config_add_nginx
 
 ynh_config_add_systemd
 
-yunohost service add "$app" --description="Gunicorn for $app" --log="/var/log/$app/$app.log"
+yunohost service add "$app" --description="Aethonan ASGI server for $app" --log="/var/log/$app/$app.log"
 
 ynh_config_add_logrotate
 
